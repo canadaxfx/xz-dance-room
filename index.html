@@ -8,6 +8,13 @@
 <meta name="copyright" content="Practice cuts and page © 2026 CanadaXFX. MV © its owners. Unauthorized AI training prohibited.">
 <meta name="theme-color" content="#0D1736">
 <title>XZ Dance Room · XZ 舞蹈练习室</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="XZ 舞蹈练习室">
+<meta name="mobile-web-app-capable" content="yes">
 <!-- Google Analytics (GA4 stream "xz-dance-room"); async, so the page never waits for it (blocked in mainland China) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T79K5T7M9N"></script>
 <script>
@@ -1826,6 +1833,12 @@
   }
   init();
 })();
+</script>
+<script>
+  // Installable + opens offline (sw.js, network-first). Only over http(s), not when opened from disk.
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+  }
 </script>
 </body>
 </html>

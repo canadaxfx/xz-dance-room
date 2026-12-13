@@ -1,0 +1,17 @@
+{
+  "name": "XZ Dance Room · XZ 舞蹈练习室",
+  "short_name": "XZ 舞蹈练习室",
+  "description": "跟肖战 MV 学跳舞：慢速播放、分段循环、镜像、按节拍数 5678。Dance with Xiao Zhan — slow down, loop and mirror his MV dances.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1736",
+  "theme_color": "#0D1736",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
