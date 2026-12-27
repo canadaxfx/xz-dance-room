@@ -17,8 +17,26 @@
    "title": "Allez, aimez!",
    "coach": "顾一野",
    "seconds": 202.7,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song1.1ff9f9f2.mp4",
-   "thumb": "workout/thumb1.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song1.9e523c53.mp4",
+   "thumb": "workout/thumb1.jpg",
+   "photos": [
+    "workout/tv/s1-01.jpg",
+    "workout/tv/s1-02.jpg",
+    "workout/tv/s1-03.jpg",
+    "workout/tv/s1-04.jpg",
+    "workout/tv/s1-05.jpg",
+    "workout/tv/s1-06.jpg",
+    "workout/tv/s1-07.jpg",
+    "workout/tv/s1-08.jpg",
+    "workout/tv/s1-09.jpg",
+    "workout/tv/s1-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     202.2
+    ]
+   ]
   },
   {
    "theme": "拳击",
@@ -26,8 +44,26 @@
    "title": "异想天开",
    "coach": "盛阳",
    "seconds": 201.0,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song2.8fdb434c.mp4",
-   "thumb": "workout/thumb2.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song2.de784e5a.mp4",
+   "thumb": "workout/thumb2.jpg",
+   "photos": [
+    "workout/tv/s2-01.jpg",
+    "workout/tv/s2-02.jpg",
+    "workout/tv/s2-03.jpg",
+    "workout/tv/s2-04.jpg",
+    "workout/tv/s2-05.jpg",
+    "workout/tv/s2-06.jpg",
+    "workout/tv/s2-07.jpg",
+    "workout/tv/s2-08.jpg",
+    "workout/tv/s2-09.jpg",
+    "workout/tv/s2-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     200.467
+    ]
+   ]
   },
   {
    "theme": "平衡",
@@ -35,8 +71,26 @@
    "title": "不要回头",
    "coach": "顾一野",
    "seconds": 197.8,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song3.4edc66d4.mp4",
-   "thumb": "workout/thumb3.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song3.4564856f.mp4",
+   "thumb": "workout/thumb3.jpg",
+   "photos": [
+    "workout/tv/s3-01.jpg",
+    "workout/tv/s3-02.jpg",
+    "workout/tv/s3-03.jpg",
+    "workout/tv/s3-04.jpg",
+    "workout/tv/s3-05.jpg",
+    "workout/tv/s3-06.jpg",
+    "workout/tv/s3-07.jpg",
+    "workout/tv/s3-08.jpg",
+    "workout/tv/s3-09.jpg",
+    "workout/tv/s3-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     197.267
+    ]
+   ]
   },
   {
    "theme": "跳跃",
@@ -44,8 +98,26 @@
    "title": "整晚的音乐",
    "coach": "盛阳",
    "seconds": 198.5,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song4.f4f84388.mp4",
-   "thumb": "workout/thumb4.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song4.537bd8b1.mp4",
+   "thumb": "workout/thumb4.jpg",
+   "photos": [
+    "workout/tv/s4-01.jpg",
+    "workout/tv/s4-02.jpg",
+    "workout/tv/s4-03.jpg",
+    "workout/tv/s4-04.jpg",
+    "workout/tv/s4-05.jpg",
+    "workout/tv/s4-06.jpg",
+    "workout/tv/s4-07.jpg",
+    "workout/tv/s4-08.jpg",
+    "workout/tv/s4-09.jpg",
+    "workout/tv/s4-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     198.0
+    ]
+   ]
   },
   {
    "theme": "舞蹈",
@@ -53,8 +125,26 @@
    "title": "现在不跳舞要干嘛",
    "coach": "盛阳 & 顾一野",
    "seconds": 221.6,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song5.8cd06bc7.mp4",
-   "thumb": "workout/thumb5.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song5.33011586.mp4",
+   "thumb": "workout/thumb5.jpg",
+   "photos": [
+    "workout/tv/s5-01.jpg",
+    "workout/tv/s5-02.jpg",
+    "workout/tv/s5-03.jpg",
+    "workout/tv/s5-04.jpg",
+    "workout/tv/s5-05.jpg",
+    "workout/tv/s5-06.jpg",
+    "workout/tv/s5-07.jpg",
+    "workout/tv/s5-08.jpg",
+    "workout/tv/s5-09.jpg",
+    "workout/tv/s5-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     221.067
+    ]
+   ]
   },
   {
    "theme": "放松",
@@ -62,8 +152,34 @@
    "title": "轻轻",
    "coach": "刘铮亮",
    "seconds": 213.0,
-   "video": "https://assets.xz-studio-gallery.com/dance/workout/song6.2323ff90.mp4",
-   "thumb": "workout/thumb6.jpg"
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song6.7509308c.mp4",
+   "thumb": "workout/thumb6.jpg",
+   "photos": [
+    "workout/tv/s6-01.jpg",
+    "workout/tv/s6-02.jpg",
+    "workout/tv/s6-03.jpg",
+    "workout/tv/s6-04.jpg",
+    "workout/tv/s6-05.jpg",
+    "workout/tv/s6-06.jpg",
+    "workout/tv/s6-07.jpg",
+    "workout/tv/s6-08.jpg",
+    "workout/tv/s6-09.jpg",
+    "workout/tv/s6-10.jpg"
+   ],
+   "stage": [
+    [
+     1.2,
+     180.6
+    ],
+    [
+     182.067,
+     210.833,
+     1000
+    ]
+   ]
   }
- ]
+ ],
+ "tv": {
+  "seconds": 10
+ }
 }

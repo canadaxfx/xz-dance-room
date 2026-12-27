@@ -773,6 +773,16 @@
   .wstage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
   .wcurtain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; pointer-events: none; }
   .wcurtain[hidden], .wbig[hidden] { display: none; }
+  /* TV: drawn on a 1920x1080 sheet that is scaled to the picture, so it grows and shrinks with the player */
+  /* It lies exactly over the TV that is part of the video: slides showing = the video's own TV (the MV) is covered */
+  .wtv { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform: scale(var(--k, .5));
+    pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .wtv.on { opacity: 1; }
+  .wtv svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wtv-screen { position: absolute; left: 0; top: 0; width: 480px; height: 320px; transform-origin: 0 0; overflow: hidden; background: #0d0a14; }
+  .wtv-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s; }
+  .wtv-screen img.on { opacity: .94; }
+  .wtvbtn[aria-pressed="true"] { background: #2E4189; color: #fff; }
   .wbig { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); white-space: nowrap; padding: 10px 24px;
     font-size: 17px; font-weight: 800; background: var(--mirror); color: var(--corridor); border-color: var(--mirror); border-radius: 999px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
@@ -783,10 +793,13 @@
   .wfsbar { display: none; gap: 6px; position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
   .wstage.rot .wfsbar { top: max(8px, env(safe-area-inset-right)); right: max(8px, env(safe-area-inset-bottom)); }
   .wstage.fill .wfsbar, .wstage:fullscreen .wfsbar { display: flex; }
+  .wfsbar { transition: opacity .3s; }
+  .wstage.quiet .wfsbar:not(:focus-within) { opacity: 0; pointer-events: none; }   /* the buttons sit over the TV, so they step aside while it plays */
   .wfsbar button { min-height: 30px; padding: 3px 9px; font-size: 12.5px; color: #fff; background: rgba(10, 18, 48, .75); }
   .wbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
   .wnow { min-width: 0; margin-right: auto; }
   .wnow b { font-size: 17px; }
+  @media (max-width: 560px) { .wbar { flex-wrap: wrap; } .wnow { flex: 1 0 100%; } .wbar button { flex: 1; } }
   .wlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .wlist li + li { border-top: 1px solid var(--line); }
   .wlist button { display: grid; grid-template-columns: 24px 96px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 8px 14px;
@@ -894,11 +907,20 @@
     <p class="intro-line" id="wIntro"></p>
     <div class="wstage" id="wStage">
       <video id="wv" playsinline controlslist="nofullscreen nodownload" disablepictureinpicture preload="metadata"></video>
+      <div class="wtv" id="wTv" aria-hidden="true">
+        <svg viewBox="0 0 1920 1080">
+          <path d="M1728 0h18.500V96h-18.500z" fill="#3a2f3f"/><path d="M1728 0h5V96h-5z" fill="#54465c"/>
+          <path d="M1594.300 136 1603.300 132.700 1606.700 335.300 1597.300 338z" fill="#17101f"/>
+          <path d="M1603.300 132.700 1867 53.300 1861.700 301.300 1606.700 335.300z" fill="#1a1122" stroke="#3d3245" stroke-width="2.500" stroke-linejoin="round"/>
+        </svg>
+        <div class="wtv-screen" id="wTvScreen"><img alt=""><img alt=""></div>
+      </div>
       <img class="wcurtain" id="wCurtain" src="workout/curtain.jpg" alt="" hidden>
       <button class="wbig" id="wBig">▶ 开始跟练<span class="en">Start</span></button>
-      <div class="wfsbar"><button class="frot" id="wRot" title="横屏 / 竖屏 · Rotate">⟲ 横屏</button><button id="wFsx">✕ 退出全屏</button></div>
+      <div class="wfsbar"><button class="wtvbtn" data-tv hidden>📺 MV</button><button class="frot" id="wRot" title="横屏 / 竖屏 · Rotate">⟲ 横屏</button><button id="wFsx">✕ 退出全屏</button></div>
     </div>
     <div class="wbar"><div class="wnow" id="wNow" aria-live="polite"></div>
+      <button class="cfs wtvbtn" data-tv hidden>📺 MV<span class="en">on TV</span></button>
       <button class="cfs frot" id="wLand">⟲ 横屏<span class="en">Landscape</span></button>
       <button class="cfs" id="wFs">⛶ 全屏<span class="en">Full screen</span></button></div>
     <ol class="wlist" id="wList"></ol>
@@ -1669,6 +1691,59 @@
       warm.muted = true; warm.preload = 'auto'; warm.src = songs[cur + 1].video;
     });
     $('wBig').addEventListener('click', go);
+
+    // ---------- TV: photo slides drawn exactly over the TV in the video, which plays the MV. Slides first; 📺 MV uncovers the MV. ----------
+    // The slides are cut along the curtain's edge while it passes (`stage` in index.json: [opens, closes, closing speed]).
+    if (w.tv && songs.some(s => (s.photos || []).length)) {
+      const tv = $('wTv'), screen = $('wTvScreen'), pics = screen.querySelectorAll('img'), gap = (w.tv.seconds || 10) * 1000;
+      const btns = stage.parentNode.querySelectorAll('[data-tv]');
+      // corners of the TV's glass on the 1920x1080 picture → the CSS matrix that bends the flat photo onto it
+      const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = [[1612.3, 141.7], [1857.7, 62.3], [1853, 292.7], [1615, 326]];
+      const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, det = dx1 * dy2 - dx2 * dy1;
+      const g = (sx * dy2 - dx2 * sy) / det, h = (dx1 * sy - sx * dy1) / det, W = 480, H = 320;
+      screen.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / W, (y1 - y0 + g * y1) / W, 0, g / W, (x3 - x0 + h * x3) / H, (y3 - y0 + h * y3) / H, 0, h / H, 0, 0, 1, 0, x0, y0, 0, 1].join(',')})`;
+      const size = () => tv.style.setProperty('--k', Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080));
+      new ResizeObserver(size).observe(stage); size();
+      let on = true, n = -1, side = 0, shown = 0, last = 0, busy = false, song = -1;
+      try { on = localStorage.getItem('xzdance.workoutMv') !== '1'; } catch (e) {}   // on = slides
+      const paint = () => btns.forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', !on); });
+      async function next() {
+        if (busy) return;
+        const photos = songs[cur].photos, mine = cur, im = pics[side];
+        busy = true; n = (n + 1) % photos.length;
+        im.src = photos[n];
+        try { await im.decode(); if (mine === song) { im.classList.add('on'); pics[1 - side].classList.remove('on'); side = 1 - side; } } catch (e) { /* missing photo: keep the old one */ }
+        shown = 0; busy = false;
+      }
+      let frame = -1;                              // time of the picture on screen (more exact than currentTime where the browser tells us)
+      if (wv.requestVideoFrameCallback) { const f = (_, m) => { frame = m.mediaTime; cut(frame); wv.requestVideoFrameCallback(f); }; wv.requestVideoFrameCallback(f); }
+      let clip = '';
+      function cut(t) {                            // right-hand limit of the slides at the top (y 0) and bottom (y 400) of the TV
+        const w = cur < 0 ? null : (songs[cur].stage || [[0, 1e6]]).find(([a, b]) => t > a - .05 && t < b + .3);
+        let top = 0, low = 0;
+        if (w) {
+          const o = 1671 + 2130 * (t - w[0]), c = 1782 - (w[2] || 2850) * (t - w[1]);
+          top = Math.min(1920, o + 42, c - 52); low = Math.min(1920, o - 70, c + 88);
+        }
+        const p = !w || Math.max(top, low) < 1590 ? 'inset(100%)' : top >= 1920 && low >= 1920 ? 'none' : `polygon(0 0, ${top.toFixed(1)}px 0, ${low.toFixed(1)}px 400px, 0 400px)`;
+        if (p !== clip) tv.style.clipPath = clip = p;
+      }
+      function tick(now) {
+        if (song !== cur) { song = cur; n = -1; frame = -1; pics.forEach(p => p.classList.remove('on')); }   // each song has its own photos
+        const see = on && cur >= 0 && (songs[cur].photos || []).length > 0 && $('wBig').hidden;
+        tv.classList.toggle('on', see);
+        cut(frame >= 0 && Math.abs(frame - wv.currentTime) < .2 ? frame : wv.currentTime);
+        if (see && n < 0) next(); else if (see && !wv.paused && (shown += Math.min(now - last, 100)) >= gap) next();
+        last = now;
+        requestAnimationFrame(tick);
+      }
+      btns.forEach(b => b.addEventListener('click', () => { on = !on; paint(); try { localStorage.setItem('xzdance.workoutMv', on ? '0' : '1'); } catch (e) {} }));
+      paint(); requestAnimationFrame(tick);
+    }
+    let quietT = 0;                                // full screen: buttons step aside after 3 s, a tap or mouse move brings them back
+    const wake = () => { stage.classList.remove('quiet'); clearTimeout(quietT); quietT = setTimeout(() => stage.classList.toggle('quiet', !wv.paused), 3000); };
+    ['pointerdown', 'pointermove'].forEach(e => stage.addEventListener(e, wake));
+    ['play', 'pause'].forEach(e => wv.addEventListener(e, wake));
     $('wList').addEventListener('click', e => {
       const b = e.target.closest('button');
       if (b && !b.disabled) { load(Number(b.dataset.i), true); stage.scrollIntoView({ block: 'nearest' }); }
@@ -1693,6 +1768,7 @@
       layout();
     }
     async function openFull(on) {
+      wake();
       const f = stage.requestFullscreen || stage.webkitRequestFullscreen;
       if (f) { try { await Promise.race([f.call(stage), new Promise((_, no) => setTimeout(no, 800))]); } catch (e) { /* fill below */ } }
       if (!real()) fill(true);
