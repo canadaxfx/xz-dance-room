@@ -1645,6 +1645,7 @@
     function load(i, play) {
       cur = i;
       const s = songs[i];
+      if (warm) { warm.removeAttribute('src'); warm.load(); }   // close its download: left open, it could hold up the next song for 5 s
       warm = null;
       $('wList').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', Number(b.dataset.i) === i));
       $('wNow').innerHTML = `<b>${i + 1}. ${escapeHtml(s.theme)}</b> · ${escapeHtml(s.title)}`;
