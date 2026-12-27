@@ -798,6 +798,7 @@
   .wlist strong { font-size: 16px; }
   .wlist small { display: block; font-size: 13px; color: var(--haze); }
   .wlist .t { font: 13px var(--mono); color: var(--haze); white-space: nowrap; }
+  #v, #wv, #wCurtain { -webkit-touch-callout: none; }
   .wlist img { width: 96px; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; display: block; }
   @media (max-width: 420px) { .wlist button { grid-template-columns: 18px 76px 1fr auto; gap: 8px; padding: 8px 10px; } .wlist img { width: 76px; } }
   /* ---------- footer: sister sites, CanadaXFX line, terms ---------- */
@@ -917,7 +918,7 @@
   </section>
 
   <div class="stage" id="stage">
-    <video id="v" playsinline preload="metadata"></video>
+    <video id="v" playsinline controlslist="nodownload" preload="metadata"></video>
     <button class="fs-btn" id="fsBtn" aria-label="全屏">⛶ 全屏</button>
     <button class="fs-rot frot" id="fsRot" title="横屏 / 竖屏 · Rotate">⟲ 横屏</button>
     <div class="fsbar" id="fsbar">
@@ -1862,6 +1863,9 @@
         </div></a>`;
     }).join('');
   }
+
+  // No right-click / long-press "Save video" on our own videos (stops casual saving only).
+  ['v', 'wv', 'wCurtain'].forEach(id => $(id).addEventListener('contextmenu', e => e.preventDefault()));
 
   let workout = null;
   async function init() {
