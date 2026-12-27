@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noai, noimageai">
 <meta name="description" content="XZ 舞蹈练习室 · 跟肖战 MV 学跳舞：慢速播放、分段循环、镜像、按节拍数 5678。Dance with Xiao Zhan — slow down, loop and mirror his MV dances.">
-<meta name="copyright" content="Practice cuts and page © 2026 CanadaXFX. MV © its owners. Unauthorized AI training prohibited.">
+<meta name="copyright" content="Practice cuts and page © 2027 CanadaXFX. MV © its owners. Unauthorized AI training prohibited.">
 <meta name="theme-color" content="#0D1736">
 <title>XZ Dance Room · XZ 舞蹈练习室</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -766,6 +766,40 @@
   .ctips:not(.portrait) .ponly { display: none; }   /* portrait-only bits */
   .ctips li[hidden] { display: none; }
   .cnote .en { display: block; }
+  /* ---------- 健身跟练 (six songs that play one after another) ---------- */
+  .workout[hidden] { display: none; }
+  @media (max-width: 560px) { .hometabs.slim button .en { display: none; } }   /* three tabs must fit on a phone */
+  .wstage { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); overflow: hidden; }
+  .wstage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .wcurtain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; pointer-events: none; }
+  .wcurtain[hidden], .wbig[hidden] { display: none; }
+  .wbig { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); white-space: nowrap; padding: 10px 24px;
+    font-size: 17px; font-weight: 800; background: var(--mirror); color: var(--corridor); border-color: var(--mirror); border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+  .wbig .en { display: inline; margin-left: 6px; color: inherit; opacity: .75; }
+  .wstage:fullscreen { border-radius: 0; }
+  .wstage.fill { position: fixed; inset: 0; z-index: 1000; aspect-ratio: auto; border-radius: 0; }
+  .wstage.fill.rot { width: 100vh; width: 100dvh; height: 100vw; inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+  .wfsbar { display: none; gap: 6px; position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
+  .wstage.rot .wfsbar { top: max(8px, env(safe-area-inset-right)); right: max(8px, env(safe-area-inset-bottom)); }
+  .wstage.fill .wfsbar, .wstage:fullscreen .wfsbar { display: flex; }
+  .wfsbar button { min-height: 30px; padding: 3px 9px; font-size: 12.5px; color: #fff; background: rgba(10, 18, 48, .75); }
+  .wbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
+  .wnow { min-width: 0; margin-right: auto; }
+  .wnow b { font-size: 17px; }
+  .wlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .wlist li + li { border-top: 1px solid var(--line); }
+  .wlist button { display: grid; grid-template-columns: 24px 96px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 8px 14px;
+    text-align: left; background: var(--panel); border: 0; border-radius: 0; box-shadow: none; font-weight: 400; }
+  .wlist button[aria-current="true"] { background: #2E4189; color: #fff; }
+  .wlist button:disabled { opacity: .55; }
+  .wlist .n { font: 800 24px/1 var(--display); color: var(--haze); }
+  .wlist [aria-current="true"] .n, .wlist [aria-current="true"] small, .wlist [aria-current="true"] .t { color: #fff; }
+  .wlist strong { font-size: 16px; }
+  .wlist small { display: block; font-size: 13px; color: var(--haze); }
+  .wlist .t { font: 13px var(--mono); color: var(--haze); white-space: nowrap; }
+  .wlist img { width: 96px; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; display: block; }
+  @media (max-width: 420px) { .wlist button { grid-template-columns: 18px 76px 1fr auto; gap: 8px; padding: 8px 10px; } .wlist img { width: 76px; } }
   /* ---------- footer: sister sites, CanadaXFX line, terms ---------- */
   .foot {
     margin-top: 32px;
@@ -845,12 +879,34 @@
   <div class="parts hometabs" id="homeTabs" role="tablist" hidden>
     <button data-tab="mv" role="tab">MV 练习<span class="en">MV practice</span></button>
     <button data-tab="concert" role="tab">演唱会版<span class="en">Concert</span></button>
+    <button data-tab="workout" role="tab" id="tabWorkout" hidden>健身跟练<span class="en">Workout</span></button>
   </div>
 
   <!-- home: one card per MV (only shown when there are 2+ MVs) -->
   <main class="catalog" id="catalog" hidden>
     <p class="intro-line">选一支 MV 开始练 <span class="en">Pick an MV to practise</span></p>
     <div class="cards" id="cards"></div>
+  </main>
+
+  <!-- 健身跟练: the videos start and end on the same closed curtain, so they can follow each other without a visible break -->
+  <main class="workout" id="workout" hidden>
+    <p class="intro-line" id="wIntro"></p>
+    <div class="wstage" id="wStage">
+      <video id="wv" playsinline controlslist="nofullscreen nodownload" disablepictureinpicture preload="metadata"></video>
+      <img class="wcurtain" id="wCurtain" src="workout/curtain.jpg" alt="" hidden>
+      <button class="wbig" id="wBig">▶ 开始跟练<span class="en">Start</span></button>
+      <div class="wfsbar"><button class="frot" id="wRot" title="横屏 / 竖屏 · Rotate">⟲ 横屏</button><button id="wFsx">✕ 退出全屏</button></div>
+    </div>
+    <div class="wbar"><div class="wnow" id="wNow" aria-live="polite"></div>
+      <button class="cfs frot" id="wLand">⟲ 横屏<span class="en">Landscape</span></button>
+      <button class="cfs" id="wFs">⛶ 全屏<span class="en">Full screen</span></button></div>
+    <ol class="wlist" id="wList"></ol>
+    <ul class="ctips">
+      <li>播完一首会自动接下一首；点歌名可以直接跳过去。<span class="en">Songs follow on by themselves. Tap one to jump to it.</span></li>
+      <li>量力而行，不舒服就停下来休息。<span class="en">Go at your own pace, and stop if anything hurts.</span></li>
+      <li>粉丝自制 · 非官方 · 卡通教练由 AI 制作；歌曲版权归原作者所有。<span class="en">Fan-made and unofficial. The cartoon coaches are made with AI. Songs belong to their owners.</span></li>
+    </ul>
+    <div class="sources" id="wLinks" hidden></div>
   </main>
 
   <div class="room" id="room">
@@ -1014,12 +1070,12 @@
         <a href="https://xzarts.pages.dev/" target="_blank" rel="noopener">肖战银幕艺术 <span class="en">Screen Arts</span> ↗</a>
         <a href="https://xzyt.pages.dev/" target="_blank" rel="noopener">肖战 YouTube 合集 <span class="en">XZYT</span> ↗</a>
       </span></p>
-    <p class="owner">&copy; 2026 CanadaXFX. All rights reserved.</p>
+    <p class="owner">&copy; 2027 CanadaXFX. All rights reserved.</p>
     <details class="terms">
       <summary>使用条款 <span class="en">Terms of Use</span></summary>
       <ul>
         <li>所有与肖战相关的 MV 画面及内容归各自版权所有者所有。<span class="en">All MV footage and content related to Xiao Zhan belong to their respective copyright owners.</span></li>
-        <li>本站练习版剪辑、段落标记及页面设计版权归 © 2026 CanadaXFX 所有。<span class="en">The practice cuts, section marks and design of this site are © 2026 CanadaXFX.</span></li>
+        <li>本站练习版剪辑、段落标记及页面设计版权归 © 2027 CanadaXFX 所有。<span class="en">The practice cuts, section marks and design of this site are © 2027 CanadaXFX.</span></li>
         <li>练习视频仅供本站观看，请勿下载、转载或嵌入。<span class="en">Practice videos are for watching on this site only — please don't download, re-upload or embed them.</span></li>
         <li>仅限个人及非商业用途。<span class="en">Personal and non-commercial use only.</span></li>
         <li>严禁将本站内容用于 AI 训练。<span class="en">AI training is strictly prohibited.</span></li>
@@ -1547,6 +1603,9 @@
     document.title = 'XZ Dance Room · XZ 舞蹈练习室';
     const tabs = $('homeTabs'), line = $('catalog').querySelector('.intro-line');
     const draw = tab => {
+      const isW = tab === 'workout';
+      $('workout').hidden = !isW; $('catalog').hidden = isW;
+      if (isW) setupWorkout(workout); else $('wv').pause();
       tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
       if (tab === 'concert') {
         line.innerHTML = '演唱会全程舞蹈，多个机位可选 · 最慢 0.75×，不能循环 <span class="en">Full concert dances in several versions — down to 0.75×, no loop</span>';
@@ -1562,10 +1621,101 @@
       $('mvSub').innerHTML = '肖战 MV · 演唱会舞蹈 <span class="en">MV &amp; concert dances</span>';
       showTabs('home', mvs, concerts, tab => {
         draw(tab);
-        history.replaceState(null, '', tab === 'concert' ? '?tab=concert' : './');
+        history.replaceState(null, '', tab === 'mv' ? './' : '?tab=' + tab);
       });
     }
-    draw(concerts.length && params.get('tab') === 'concert' ? 'concert' : 'mv');
+    const want = params.get('tab');
+    draw(concerts.length && (want === 'concert' || (want === 'workout' && workout)) ? want : 'mv');
+  }
+
+  // ---------- 健身跟练: one player, songs from workout/index.json, next one starts by itself ----------
+  let workoutReady = false;
+  function setupWorkout(w) {
+    if (workoutReady) return;
+    workoutReady = true;
+    const wv = $('wv'), stage = $('wStage'), curtain = $('wCurtain'), songs = w.songs, ok = i => !!(songs[i] && songs[i].video);
+    const time = s => Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
+    const total = Math.round(songs.reduce((a, s) => a + (s.video ? s.seconds : 0), 0) / 60);
+    $('wIntro').innerHTML = `跟着卡通教练动起来 · 全套约 ${total} 分钟，自动连播 <span class="en">Follow the cartoon coaches — about ${total} minutes, plays straight through</span>`;
+    $('wList').innerHTML = songs.map((s, i) => `<li><button data-i="${i}"${s.video ? '' : ' disabled'}><span class="n">${i + 1}</span><img src="${escapeHtml(s.thumb)}" alt="" width="320" height="180">
+      <span><strong>${escapeHtml(s.theme)}</strong> <span class="en">${escapeHtml(s.themeEn)}</span><small>${escapeHtml(s.title)} · 教练 ${escapeHtml(s.coach)}</small></span>
+      <span class="t">${s.video ? time(s.seconds) : '制作中'}</span></button></li>`).join('');
+    let cur = -1, warm = null;
+    function load(i, play) {
+      cur = i;
+      const s = songs[i];
+      warm = null;
+      $('wList').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', Number(b.dataset.i) === i));
+      $('wNow').innerHTML = `<b>${i + 1}. ${escapeHtml(s.theme)}</b> · ${escapeHtml(s.title)}`;
+      wv.poster = play ? '' : w.cover || '';
+      if (play) curtain.hidden = false;          // the closed curtain stays up until the next song really plays
+      wv.src = s.video;
+      if (play) go();
+    }
+    function go() {
+      $('wBig').hidden = true;
+      wv.controls = true;                        // only once started, so they don't sit under the Start button
+      const p = wv.play();
+      if (p) p.catch(e => { if (e.name === 'NotAllowedError') { curtain.hidden = true; $('wBig').hidden = false; } });   // phone wants a tap
+    }
+    wv.addEventListener('playing', () => { curtain.hidden = true; $('wBig').hidden = true; });
+    wv.addEventListener('error', () => { curtain.hidden = true; });
+    wv.addEventListener('ended', () => { if (ok(cur + 1)) load(cur + 1, true); else { load(0, false); wv.controls = false; $('wBig').hidden = false; } });
+    wv.addEventListener('timeupdate', () => {     // last 25 s: fetch the start of the next song
+      if (warm || !ok(cur + 1) || !(wv.duration - wv.currentTime < 25)) return;
+      warm = document.createElement('video');
+      warm.muted = true; warm.preload = 'auto'; warm.src = songs[cur + 1].video;
+    });
+    $('wBig').addEventListener('click', go);
+    $('wList').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b && !b.disabled) { load(Number(b.dataset.i), true); stage.scrollIntoView({ block: 'nearest' }); }
+    });
+    // Full screen: the box, not the video, so the curtain picture stays on top between songs.
+    // 横屏: Android turns the screen itself (orientation lock); where that isn't allowed (iPhone, WeChat, iPad) the box
+    // fills the window and is turned 90 degrees by CSS while the device is held upright.
+    let land = false, locked = false;
+    const real = () => (document.fullscreenElement || document.webkitFullscreenElement) === stage;
+    const leaveReal = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    const layout = () => {
+      stage.classList.toggle('rot', stage.classList.contains('fill') && land && innerHeight > innerWidth);
+      $('wRot').textContent = land ? '⟲ 竖屏' : '⟲ 横屏';
+    };
+    const fill = on => { stage.classList.toggle('fill', on); document.body.classList.toggle('cfill', on); layout(); };
+    async function turn(on) {
+      land = on;
+      if (real()) {
+        try { await screen.orientation.lock(on ? 'landscape' : 'portrait'); locked = true; }
+        catch (e) { if (on && innerHeight > innerWidth) { fill(true); try { await leaveReal(); } catch (err) {} } }
+      }
+      layout();
+    }
+    async function openFull(on) {
+      const f = stage.requestFullscreen || stage.webkitRequestFullscreen;
+      if (f) { try { await Promise.race([f.call(stage), new Promise((_, no) => setTimeout(no, 800))]); } catch (e) { /* fill below */ } }
+      if (!real()) fill(true);
+      if (on) await turn(true); else layout();      // 全屏 alone follows the way the phone is held
+    }
+    function closeFull() {
+      if (real()) leaveReal();
+      if (locked) { try { screen.orientation.unlock(); } catch (e) {} }
+      land = locked = false; fill(false);
+    }
+    $('wFs').addEventListener('click', () => openFull(false));
+    $('wLand').addEventListener('click', () => openFull(true));
+    $('wRot').addEventListener('click', () => turn(!land));
+    $('wFsx').addEventListener('click', closeFull);
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => {
+      if (!real() && !stage.classList.contains('fill')) closeFull();      // left with the back button or Esc
+    }));
+    addEventListener('resize', layout);
+    const links = (w.links || []).filter(l => /^https:\/\//.test(l.url || ''));
+    if (links.length) {
+      $('wLinks').innerHTML = '<span>也可以在这里看 <span class="en">Also on</span>：</span><div class="chips">' + links.map(l =>
+        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`).join('') + '</div>';
+      $('wLinks').hidden = false;
+    }
+    load(0, false);
   }
 
   // The MV 练习 / 演唱会版 bar (shown only when concert songs exist). `where`: 'home' (switches in place via
@@ -1574,13 +1724,14 @@
     const tabs = $('homeTabs');
     if (!concerts.length) return false;
     tabs.hidden = false;
+    $('tabWorkout').hidden = !workout;
     tabs.classList.toggle('slim', where !== 'home');
     tabs.querySelectorAll('button').forEach(b => {
       if (where !== 'home') b.setAttribute('aria-pressed', b.dataset.tab === where);
       b.addEventListener('click', () => {
         const tab = b.dataset.tab;
         if (onPick) return onPick(tab);
-        if (tab === 'concert') { location.href = '?tab=concert'; return; }
+        if (tab === 'concert' || tab === 'workout') { location.href = '?tab=' + tab; return; }
         if (where === 'mv' && mvs.length < 2) return;                 // already in the only MV
         location.href = mvs.length === 1 ? '?mv=' + encodeURIComponent(mvs[0].slug) : './';
       });
@@ -1712,6 +1863,7 @@
     }).join('');
   }
 
+  let workout = null;
   async function init() {
     let mvs = [], concerts = [];
     try { mvs = ((await getJson('mvs/index.json')).mvs || []).filter(m => m && SLUG_OK.test(m.slug || '')); }
@@ -1721,6 +1873,7 @@
         .map(s => ({ ...s, versions: s.versions.filter(x => x && /^\d+$/.test(String(x.vid || ''))) }))
         .filter(s => s.versions.length);
     } catch (e) { /* no concert videos yet */ }
+    try { const w = await getJson('workout/index.json'); if ((w.songs || []).some(x => x.video)) workout = w; } catch (e) { /* no workout list */ }
     const home = mvs.length >= 2 || concerts.length > 0;   // a home page exists (otherwise the one MV opens directly)
     const cslug = params.get('concert');
     if (cslug !== null) {

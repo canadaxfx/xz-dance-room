@@ -1,0 +1,65 @@
+{
+ "cover": "workout/cover.jpg",
+ "links": [
+  {
+   "label": "YouTube",
+   "url": "https://www.youtube.com/playlist?list=PLNbHhPxQXXZw"
+  }
+ ],
+ "songs": [
+  {
+   "theme": "热身",
+   "themeEn": "Warm-up",
+   "title": "Allez, aimez!",
+   "coach": "顾一野",
+   "seconds": 202.7,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song1.1ff9f9f2.mp4",
+   "thumb": "workout/thumb1.jpg"
+  },
+  {
+   "theme": "拳击",
+   "themeEn": "Boxing",
+   "title": "异想天开",
+   "coach": "盛阳",
+   "seconds": 201.0,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song2.8fdb434c.mp4",
+   "thumb": "workout/thumb2.jpg"
+  },
+  {
+   "theme": "平衡",
+   "themeEn": "Balance",
+   "title": "不要回头",
+   "coach": "顾一野",
+   "seconds": 197.8,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song3.4edc66d4.mp4",
+   "thumb": "workout/thumb3.jpg"
+  },
+  {
+   "theme": "跳跃",
+   "themeEn": "Jumping",
+   "title": "整晚的音乐",
+   "coach": "盛阳",
+   "seconds": 198.5,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song4.f4f84388.mp4",
+   "thumb": "workout/thumb4.jpg"
+  },
+  {
+   "theme": "舞蹈",
+   "themeEn": "Dance",
+   "title": "现在不跳舞要干嘛",
+   "coach": "盛阳 & 顾一野",
+   "seconds": 221.6,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song5.8cd06bc7.mp4",
+   "thumb": "workout/thumb5.jpg"
+  },
+  {
+   "theme": "放松",
+   "themeEn": "Cool-down",
+   "title": "轻轻",
+   "coach": "刘铮亮",
+   "seconds": 213.0,
+   "video": "https://assets.xz-studio-gallery.com/dance/workout/song6.2323ff90.mp4",
+   "thumb": "workout/thumb6.jpg"
+  }
+ ]
+}

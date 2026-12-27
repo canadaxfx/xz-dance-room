@@ -4,11 +4,14 @@
 // from R2 (another origin) and are never cached here, so offline you get the page and lists, not the video.
 // JSON is fetched with ?v=<time>, so copies are stored and looked up WITHOUT the query (one copy per file).
 // Bump CACHE when the pre-cached list changes.
-const CACHE = 'xz-dance-room-v1';
+const CACHE = 'xz-dance-room-v2';
 const ASSETS = [
   './',
   './mvs/index.json',
   './concerts/index.json',
+  './workout/index.json',
+  './workout/curtain.jpg',
+  './workout/cover.jpg',
   './fonts/big-shoulders-display-800.woff2',
   './manifest.json',
   './favicon.ico',
