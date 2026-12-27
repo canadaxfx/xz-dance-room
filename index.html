@@ -843,15 +843,23 @@
   .terms li { margin: 0 0 8px; color: var(--mirror); }
   .terms li:last-child { margin-bottom: 0; }
   .terms li .en { display: block; }
-  .foot .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 13px; }
-  .foot .more .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }   /* the two links wrap as a pair */
-  .foot .more a {
-    color: var(--peri); text-decoration: none; font-weight: 600; white-space: nowrap;
-    padding: 4px 0; border-bottom: 1px solid rgba(142, 162, 255, .4);
-  }
-  .foot .more a .en { color: var(--peri); opacity: .75; }
-  .foot .more a:hover { border-bottom-color: var(--peri); }
-  .foot .more a:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+  /* hub card: same card as on the other XZ sites, in this site's periwinkle */
+  .hub-card { --accent-rgb: 142, 162, 255; position: relative; display: inline-flex; flex-direction: column; padding: 14px 22px; margin-top: 8px; max-width: 300px;
+    text-decoration: none; color: inherit; transition: opacity .2s, transform .15s; }
+  .hub-card:hover { opacity: .9; transform: translateY(-3px); }
+  .hub-card:hover .hc-corner { border-color: rgba(var(--accent-rgb), .95); }
+  .hub-card:hover .hub-cta { color: rgba(var(--accent-rgb), .95); }
+  .hub-card:active { transform: scale(.97); opacity: .75; }
+  .hub-card:active .hc-corner { border-color: rgba(var(--accent-rgb), .95); }
+  .hub-card:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+  .hc-corner { position: absolute; width: 13px; height: 13px; border-color: rgba(var(--accent-rgb), .6); border-style: solid; transition: border-color .2s; }
+  .hc-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+  .hc-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+  .hc-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+  .hc-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+  .hub-title { font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, .95); margin-bottom: 3px; }
+  .hub-subtitle { font-size: 12px; margin-bottom: 6px; color: rgba(var(--accent-rgb), .85); }
+  .hub-cta { font-size: 12px; line-height: 1.6; color: rgba(var(--accent-rgb), .8); transition: color .2s; }
 
   @media (min-width: 720px) {
     .title { font-size: 24px; }
@@ -1088,11 +1096,13 @@
   </main>
 
   <footer class="foot">
-    <p class="more"><span>更多肖战作品 <span class="en">More Xiao Zhan</span></span>
-      <span class="links">
-        <a href="https://xzarts.pages.dev/" target="_blank" rel="noopener">肖战银幕艺术 <span class="en">Screen Arts</span> ↗</a>
-        <a href="https://xzyt.pages.dev/" target="_blank" rel="noopener">肖战 YouTube 合集 <span class="en">XZYT</span> ↗</a>
-      </span></p>
+    <a class="hub-card" href="https://xzuniverse.pages.dev/" target="_blank" rel="noopener">
+      <span class="hc-corner hc-tl"></span><span class="hc-corner hc-tr"></span>
+      <span class="hub-title">🌐 Xiao Zhan Universe ↗</span>
+      <span class="hub-subtitle">肖战粉丝站 · 全站导航</span>
+      <span class="hub-cta">Galleries · Articles · Social Media<br>Explore all fan sites →</span>
+      <span class="hc-corner hc-bl"></span><span class="hc-corner hc-br"></span>
+    </a>
     <p class="owner">&copy; 2027 CanadaXFX. All rights reserved.</p>
     <details class="terms">
       <summary>使用条款 <span class="en">Terms of Use</span></summary>
